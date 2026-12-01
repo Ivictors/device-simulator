@@ -117,6 +117,18 @@ class SimulatorTests(unittest.TestCase):
         self.assertEqual(0, code, error)
         self.assertIn("Persisted records: 1", output)
 
+    def test_oidc_bearer_precedes_legacy_admin_token(self):
+        code, output, error = self.run_scenario(
+            "valid", admin_token="wrong-admin", bearer="  admin-secret  ")
+        self.assertEqual(0, code, error)
+        self.assertIn("Persisted records: 1", output)
+
+    def test_blank_oidc_bearer_falls_back_to_legacy_admin_token(self):
+        code, output, error = self.run_scenario(
+            "valid", admin_token="  admin-secret  ", bearer=" \t ")
+        self.assertEqual(0, code, error)
+        self.assertIn("Persisted records: 1", output)
+
     def test_device_only_mode_does_not_require_admin_token(self):
         code, output, error = self.run_scenario("valid", admin_token="", skip_history=True)
         self.assertEqual(0, code, error)

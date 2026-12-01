@@ -54,8 +54,8 @@ def expect_status(actual, expected):
 def config_from_environment(args):
     device_id = os.environ.get("ACCESS_GATEWAY_DEVICE_ID", "").strip()
     device_key = os.environ.get("ACCESS_GATEWAY_DEVICE_KEY", "").strip()
-    admin_token = (os.environ.get("ACCESS_GATEWAY_ADMIN_BEARER", "") or
-                   os.environ.get("ACCESS_GATEWAY_ADMIN_TOKEN", "")).strip()
+    admin_token = (os.environ.get("ACCESS_GATEWAY_ADMIN_BEARER", "").strip() or
+                   os.environ.get("ACCESS_GATEWAY_ADMIN_TOKEN", "").strip())
     credential_ref = os.environ.get("ACCESS_GATEWAY_CREDENTIAL_REF", "").strip()
     missing = [name for name, value in (
         ("ACCESS_GATEWAY_DEVICE_ID", device_id),
